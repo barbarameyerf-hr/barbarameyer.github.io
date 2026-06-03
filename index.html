@@ -1,0 +1,1088 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Barbara Meyer — CHRO Fractionnelle · Executive Coach · Podcast Host · Conférencière</title>
+  <meta name="description" content="Barbara Meyer — CHRO fractionnelle, executive coach, auteure et conférencière. 10 ans Silicon Valley, experte RH startups forte croissance." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ── RESET & BASE ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1a1a2e;
+      background: #fafaf8;
+      line-height: 1.7;
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── TOKENS ── */
+    :root {
+      --navy: #1a1a2e;
+      --gold: #c9a84c;
+      --gold-light: #f0e0b0;
+      --sand: #f5f0e8;
+      --white: #ffffff;
+      --text-muted: #6b6b7b;
+      --radius: 12px;
+      --max: 1100px;
+    }
+
+    /* ── UTILS ── */
+    .container { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+    .section { padding: 100px 0; }
+    .section--alt { background: var(--sand); }
+    .tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.2;
+      margin-bottom: 1.2rem;
+    }
+    h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-bottom: 0.6rem;
+    }
+    p { color: var(--text-muted); margin-bottom: 1rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: #b8943e; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,0.35); }
+    .btn-outline {
+      border: 2px solid var(--gold);
+      color: var(--gold);
+      background: transparent;
+    }
+    .btn-outline:hover { background: var(--gold); color: var(--white); transform: translateY(-2px); }
+    .btn-dark {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-dark:hover { background: #2d2d4e; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(26,26,46,0.25); }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 1.2rem 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(250,250,248,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201,168,76,0.15);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--navy);
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    .nav-cta { font-weight: 600 !important; color: var(--gold) !important; }
+    .nav-dropdown { position: relative; }
+    .nav-dropdown > a::after { content: ' ▾'; font-size: 0.7rem; }
+    .nav-dropdown-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--white);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 8px;
+      box-shadow: 0 8px 24px rgba(26,26,46,0.1);
+      min-width: 200px;
+      overflow: hidden;
+      z-index: 200;
+    }
+    .nav-dropdown:hover .nav-dropdown-menu { display: block; }
+    .nav-dropdown-menu a {
+      display: block;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted) !important;
+      font-weight: 500;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-dropdown-menu a:hover { background: var(--sand); color: var(--navy) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(135deg, var(--navy) 0%, #2d2d4e 60%, #1a1a2e 100%);
+      position: relative;
+      overflow: hidden;
+      padding-top: 80px;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(201,168,76,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    #hero::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: -5%;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 4rem;
+      align-items: center;
+    }
+    .hero-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 5vw, 4.2rem);
+      line-height: 1.1;
+      color: var(--white);
+      margin-bottom: 1.5rem;
+    }
+    .hero-title em {
+      font-style: normal;
+      color: var(--gold);
+    }
+    .hero-subtitle {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 2.5rem;
+      max-width: 520px;
+    }
+    .hero-subtitle strong { color: rgba(255,255,255,0.95); font-weight: 500; }
+    .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .hero-badges {
+      display: flex;
+      gap: 1rem;
+      margin-top: 3rem;
+      flex-wrap: wrap;
+    }
+    .badge {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.6);
+    }
+    .badge-dot {
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .hero-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius);
+      padding: 2rem;
+      backdrop-filter: blur(10px);
+    }
+    .hero-card-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+    }
+    .stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    .stat-item { border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 1.2rem; }
+    .stat-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .stat-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-top: 0.2rem; }
+
+    /* ── PARCOURS ── */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--gold), rgba(201,168,76,0.1));
+    }
+    .timeline-item {
+      position: relative;
+      padding: 0 0 3rem 2.5rem;
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+    .timeline-dot {
+      position: absolute;
+      left: -2.4rem;
+      top: 0.4rem;
+      width: 14px; height: 14px;
+      background: var(--gold);
+      border-radius: 50%;
+      border: 3px solid var(--sand);
+      box-shadow: 0 0 0 3px rgba(201,168,76,0.3);
+    }
+    .timeline-period {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .timeline-item h3 { font-size: 1.2rem; color: var(--navy); margin-bottom: 0.5rem; }
+    .timeline-detail {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+    .parcours-intro {
+      max-width: 560px;
+    }
+    .parcours-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .parcours-pull {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--navy);
+      line-height: 1.4;
+      border-left: 3px solid var(--gold);
+      padding-left: 1.5rem;
+      margin: 2rem 0;
+      font-style: italic;
+    }
+
+    /* ── OFFRES ── */
+    .offres-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .offre-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      border: 1px solid rgba(201,168,76,0.15);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .offre-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transition: transform 0.3s ease;
+    }
+    .offre-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(26,26,46,0.1); }
+    .offre-card:hover::before { transform: scaleX(1); }
+    .offre-icon {
+      font-size: 2rem;
+      margin-bottom: 1.2rem;
+    }
+    .offre-card h3 { color: var(--navy); font-size: 1.3rem; }
+    .offre-card p { font-size: 0.9rem; }
+    .offre-details {
+      list-style: none;
+      margin: 1.2rem 0 1.8rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .offre-details li {
+      display: flex;
+      gap: 0.6rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .offre-details li::before {
+      content: '→';
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .offres-cta-banner {
+      margin-top: 3rem;
+      background: var(--navy);
+      border-radius: var(--radius);
+      padding: 2.5rem 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .offres-cta-banner h3 {
+      color: var(--white);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+    }
+    .offres-cta-banner p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+
+    /* ── CONFÉRENCES ── */
+    .conf-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+    .conf-topic {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      border: 1px solid rgba(201,168,76,0.15);
+      display: flex;
+      gap: 1.2rem;
+    }
+    .conf-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.5rem;
+      color: var(--gold-light);
+      line-height: 1;
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+    .conf-topic h3 { font-size: 1.1rem; color: var(--navy); margin-bottom: 0.4rem; }
+    .conf-topic p { font-size: 0.85rem; }
+    .conf-cta {
+      margin-top: 3rem;
+      text-align: center;
+    }
+    .conf-cta p { font-size: 1rem; margin-bottom: 1.5rem; }
+    .past-events {
+      margin-top: 3rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .past-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      background: rgba(201,168,76,0.1);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      color: var(--navy);
+    }
+
+    /* ── LIVRES ── */
+    .livres-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .livre-card {
+      text-align: center;
+    }
+    .livre-cover {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(135deg, var(--navy) 0%, #2d2d4e 100%);
+      border-radius: 8px;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 6px 6px 24px rgba(26,26,46,0.2);
+    }
+    .livre-cover-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 20px;
+      background: rgba(201,168,76,0.3);
+    }
+    .livre-cover-inner {
+      padding: 2rem 1.5rem;
+      text-align: center;
+    }
+    .livre-cover-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--white);
+      line-height: 1.3;
+      margin-bottom: 1rem;
+    }
+    .livre-cover-author {
+      font-size: 0.7rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .livre-cover-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: rgba(201,168,76,0.3);
+      font-weight: 700;
+    }
+    .livre-card h3 { color: var(--navy); font-size: 1.1rem; }
+    .livre-card p { font-size: 0.85rem; }
+    .livre-card .btn { margin-top: 1rem; font-size: 0.8rem; padding: 0.6rem 1.4rem; }
+
+    /* ── PODCAST ── */
+    #podcast {
+      background: var(--navy);
+    }
+    #podcast .tag { color: var(--gold); }
+    #podcast h2 { color: var(--white); }
+    #podcast p { color: rgba(255,255,255,0.65); }
+    .podcast-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .podcast-visual {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(201,168,76,0.2);
+      border-radius: var(--radius);
+      padding: 2.5rem;
+    }
+    .podcast-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+    .podcast-icon {
+      width: 64px; height: 64px;
+      background: var(--gold);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+    }
+    .podcast-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--white);
+      line-height: 1.3;
+    }
+    .podcast-name span { display: block; font-size: 0.75rem; color: var(--gold); font-family: 'Inter', sans-serif; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.3rem; }
+    .episode-list { display: flex; flex-direction: column; gap: 1rem; }
+    .episode-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem;
+      background: rgba(255,255,255,0.04);
+      border-radius: 8px;
+    }
+    .ep-play {
+      width: 36px; height: 36px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .ep-info { flex: 1; }
+    .ep-title { font-size: 0.85rem; color: var(--white); font-weight: 500; }
+    .ep-meta { font-size: 0.75rem; color: rgba(255,255,255,0.4); }
+    .podcast-ctas { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: 2rem; }
+    .platforms {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .platform-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50px;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.7);
+      transition: border-color 0.2s;
+    }
+    .platform-badge:hover { border-color: var(--gold); color: var(--white); }
+
+    /* ── NEWSLETTER / ABONNEMENT ── */
+    .newsletter-box {
+      background: linear-gradient(135deg, var(--gold) 0%, #b8943e 100%);
+      border-radius: var(--radius);
+      padding: 3.5rem;
+      text-align: center;
+      color: var(--white);
+    }
+    .newsletter-box h2 { color: var(--white); margin-bottom: 0.8rem; }
+    .newsletter-box p { color: rgba(255,255,255,0.85); max-width: 500px; margin: 0 auto 2rem; }
+    .newsletter-form {
+      display: flex;
+      gap: 1rem;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+    .newsletter-form input {
+      flex: 1;
+      padding: 0.85rem 1.2rem;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+    }
+    .newsletter-form input::placeholder { color: #aaa; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      padding: 4rem 0 2rem;
+      color: rgba(255,255,255,0.5);
+      font-size: 0.85rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 4rem;
+      margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .footer-logo span { color: var(--gold); }
+    .footer-tagline { color: rgba(255,255,255,0.4); font-size: 0.85rem; max-width: 280px; }
+    .footer-col h4 {
+      color: var(--white);
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+    .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .social-links { display: flex; gap: 1rem; }
+    .social-link {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.5);
+      transition: all 0.2s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .hero-inner, .parcours-grid, .podcast-inner, .offres-grid, .footer-inner { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .conf-grid, .livres-grid { grid-template-columns: 1fr 1fr; }
+      .offres-cta-banner { flex-direction: column; text-align: center; }
+    }
+    @media (max-width: 600px) {
+      .conf-grid, .livres-grid, .offres-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .newsletter-form { flex-direction: column; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVIGATION ── -->
+<nav>
+  <div class="nav-logo">Barbara <span>Meyer</span></div>
+  <ul class="nav-links">
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#offres">Offres</a></li>
+    <li><a href="#conferences">Conférences</a></li>
+    <li class="nav-dropdown">
+      <a href="#podcast">Podcast</a>
+      <div class="nav-dropdown-menu">
+        <a href="#podcast">Et l'humain dans tout ça ?</a>
+        <a href="#ia-my-job">IA My Job</a>
+      </div>
+    </li>
+    <li><a href="#livres">Livres</a></li>
+    <li><a href="#contact" class="nav-cta">Prendre RDV</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div>
+        <p class="hero-eyebrow">CHRO Fractionnelle · Executive Coach · Podcast Host · Conférencière</p>
+        <h1 class="hero-title">
+          L'humain est<br>votre seul<br><em>avantage compétitif.</em>
+        </h1>
+        <p class="hero-subtitle">
+          J'aide les startups et scale-ups à construire des organisations où les talents <strong>performent et s'engagent</strong>. Une décennie Silicon Valley, 2 podcasts, trois livres, et une conviction : la performance durable commence toujours par l'humain.
+        </p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Prendre rendez-vous</a>
+          <a href="#offres" class="btn btn-outline" style="color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.3);">Découvrir mes offres</a>
+        </div>
+        <div class="hero-badges">
+          <span class="badge"><span class="badge-dot"></span>Bordeaux · Remote</span>
+          <span class="badge"><span class="badge-dot"></span>10 ans Silicon Valley</span>
+          <span class="badge"><span class="badge-dot"></span>Eyrolles · 3 livres publiés</span>
+        </div>
+      </div>
+      <div class="hero-card">
+        <p class="hero-card-label">En quelques chiffres</p>
+        <div class="stat-row">
+          <div class="stat-item">
+            <div class="stat-number">10<span style="font-size:1rem;color:var(--gold)">+</span></div>
+            <div class="stat-label">Années dans l'écosystème Silicon Valley</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Startups en hypercroissance accompagnées (Dacast, Odaseva, Moonbikes, Mindee)</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">3</div>
+            <div class="stat-label">Livres publiés aux éditions Eyrolles</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Passion pour la performance durable</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PARCOURS ── -->
+<section id="parcours" class="section section--alt">
+  <div class="container">
+    <div class="parcours-grid">
+      <div>
+        <span class="tag">Mon parcours</span>
+        <h2>Trois vies.<br>Une cohérence.</h2>
+        <p>Je n'ai pas eu un parcours linéaire — j'ai eu un parcours <em>cohérent</em>. Chaque étape a renforcé la suivante : la gestion de crise m'a appris la résilience, le coaching sportif m'a donné les outils de la performance physique et mentale, la Silicon Valley m'a exposée à des modèles organisationnels que l'Europe n'avait pas encore. Aujourd'hui, je réunis tout ça au service des équipes et des dirigeants.</p>
+        <blockquote class="parcours-pull">
+          "Ce que la Silicon Valley m'a appris, ce n'est pas que tout va vite — c'est qu'on peut construire des cultures d'entreprise qui tiennent même quand tout va vite."
+        </blockquote>
+        <p>People partner chez <strong>STRACKER</strong> · Formatrice Grandes Écoles</p>
+      </div>
+      <div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p class="timeline-period">Aujourd'hui</p>
+            <h3>CHRO Fractionnelle & Coach</h3>
+            <p>Bordeaux · People partner chez STRACKER. Coaching de performance, conférences, auteure.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p class="timeline-period">2014 – 2023</p>
+            <h3>Silicon Valley & Head of People</h3>
+            <p>San Francisco, puis Head of People chez <strong>Dacast → Odaseva → Moonbikes → Mindee</strong>. French Tech Hub, The Refiners, UC Berkeley Extension.</p>
+            <p class="timeline-detail">10 ans d'immersion dans les startups en hypercroissance.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p class="timeline-period">~10 ans</p>
+            <h3>Coach Sportif & Instructrice Pilates</h3>
+            <p>Diplômée STAPS (Université Paris XII). Formatrice certifiée Pilates. Coaching de préparation physique et mentale.</p>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+            <p class="timeline-period">Débuts</p>
+            <h3>Communication de Crise</h3>
+            <p>10 ans. Clients : <strong>Areva, Alcatel, Tunnel du Mont-Blanc, Sita</strong>. Gestion des situations à haute pression.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OFFRES ── -->
+<section id="offres" class="section">
+  <div class="container">
+    <span class="tag">Ce que je fais</span>
+    <h2>Trois façons de<br>travailler ensemble.</h2>
+    <div class="offres-grid">
+
+      <div class="offre-card">
+        <div class="offre-icon">🧭</div>
+        <h3>CHRO Fractionnelle</h3>
+        <p>Vous avez besoin d'une fonction RH stratégique sans recruter un DRH temps plein. J'interviens comme partenaire RH senior, alignée avec votre codir.</p>
+        <ul class="offre-details">
+          <li>Stratégie RH & culture d'entreprise</li>
+          <li>Structuration des processus People</li>
+          <li>Accompagnement des phases de croissance</li>
+          <li>Mentoring de votre équipe RH</li>
+          <li>Accompagnement de vos RH juniors dans leur montée en compétences</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Me contacter</a>
+      </div>
+
+      <div class="offre-card">
+        <div class="offre-icon">⚡</div>
+        <h3>Coaching de Performance</h3>
+        <p>Un accompagnement ancré dans l'expérience terrain — préparation mentale, physique et organisationnelle pour managers, dirigeants et équipes sous pression.</p>
+        <ul class="offre-details">
+          <li>Prévention du burn-out</li>
+          <li>Performance durable & engagement</li>
+          <li>Développement du leadership</li>
+          <li>Séances individuelles et collectives</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Prendre RDV</a>
+      </div>
+
+      <div class="offre-card">
+        <div class="offre-icon">🎤</div>
+        <h3>Conférences & Formations</h3>
+        <p>Des prises de parole qui décalent le regard. Je mêle anecdotes Silicon Valley, données concrètes et outils immédiatement actionnables.</p>
+        <ul class="offre-details">
+          <li>Culture d'entreprise en hypercroissance</li>
+          <li>Performance & bien-être au travail</li>
+          <li>Leadership et management pragmatique</li>
+          <li>Cours Grandes Écoles (Sciences Po, ESCP…)</li>
+        </ul>
+        <a href="#conferences" class="btn btn-outline">Voir les thèmes</a>
+      </div>
+
+    </div>
+
+    <div class="offres-cta-banner">
+      <div>
+        <h3>Vous ne savez pas par où commencer ?</h3>
+        <p>Un appel de 30 minutes suffit pour définir ce dont vous avez vraiment besoin.</p>
+      </div>
+      <a href="#contact" class="btn btn-primary" style="white-space:nowrap;">Réserver un call gratuit</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONFÉRENCES ── -->
+<section id="conferences" class="section section--alt">
+  <div class="container">
+    <span class="tag">Prises de parole</span>
+    <h2>Des conférences qui<br>changent de perspective.</h2>
+    <p style="max-width:560px;">Formatée à la communication de crise, aguerrie à la Silicon Valley — je sais comment capter une salle et comment lui donner quelque chose d'utile à emporter.</p>
+
+    <div class="conf-grid">
+      <div class="conf-topic">
+        <span class="conf-num">01</span>
+        <div>
+          <h3>Culture d'entreprise en hypercroissance</h3>
+          <p>Ce que les startups de la Silicon Valley font différemment — et ce qu'on peut vraiment transposer en France. Retours d'expérience chez Dacast, Odaseva, Moonbikes, Mindee.</p>
+        </div>
+      </div>
+      <div class="conf-topic">
+        <span class="conf-num">02</span>
+        <div>
+          <h3>Performance durable & prévention du burn-out</h3>
+          <p>Comment construire des équipes qui durent — sans sacrifier la vitesse ni les individus. Outils concrets de préparation mentale et physique adaptés aux managers.</p>
+        </div>
+      </div>
+      <div class="conf-topic">
+        <span class="conf-num">03</span>
+        <div>
+          <h3>L'humain comme avantage compétitif</h3>
+          <p>RH stratégique vs. RH administrative. Comment faire de votre culture d'entreprise un levier de croissance, pas un poste de coût.</p>
+        </div>
+      </div>
+      <div class="conf-topic">
+        <span class="conf-num">04</span>
+        <div>
+          <h3>Leadership & Remote Work : le bilan</h3>
+          <p>Ce que le travail distribué a changé au management — et comment les meilleurs leaders s'y sont adaptés. Angles France et Silicon Valley croisés.</p>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:2.5rem;">
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Déjà intervenue pour :</p>
+      <div class="past-events">
+        <span class="past-tag">🎙 The Refiners / Silicon Carne</span>
+        <span class="past-tag">🏛 French Tech Hub</span>
+        <span class="past-tag">🎓 HEC Entrepreneurs</span>
+        <span class="past-tag">🎓 INSEEC</span>
+        <span class="past-tag">🚀 Technowest</span>
+      </div>
+    </div>
+
+    <div class="conf-cta">
+      <p>Vous organisez un événement, une journée RH, un séminaire de direction ?</p>
+      <a href="#contact" class="btn btn-primary">Me demander un devis conférence</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PODCAST ── -->
+<section id="podcast" class="section">
+  <div class="container">
+    <div class="podcast-inner">
+      <div>
+        <span class="tag">Podcast</span>
+        <h2>Et l'humain<br>dans tout ça ?</h2>
+        <p>Un podcast sur les gens — pas sur les process. Des conversations franches avec des fondateurs, DRH, managers et experts qui font le pari de mettre l'humain au cœur de leur organisation.</p>
+        <p>Chaque épisode, une voix différente. Un même fil conducteur : comment concilier performance et humanité dans un monde qui va vite.</p>
+        <div class="podcast-ctas">
+          <a href="https://smartlink.ausha.co/et-l-humain-dans-tout-ca" target="_blank" class="btn btn-primary">Écouter le podcast</a>
+          <a href="#newsletter" class="btn btn-outline" style="border-color:rgba(255,255,255,0.3);color:rgba(255,255,255,0.8);">Recevoir les épisodes</a>
+        </div>
+        <div class="platforms">
+          <span class="platform-badge">🎧 Spotify</span>
+          <span class="platform-badge">🎵 Apple Podcasts</span>
+          <span class="platform-badge">▶️ YouTube</span>
+          <span class="platform-badge">📡 Deezer</span>
+        </div>
+      </div>
+      <div class="podcast-visual">
+        <div class="podcast-logo">
+          <div class="podcast-icon">🎙</div>
+          <div class="podcast-name">
+            <span>Le podcast de Barbara Meyer</span>
+            Et l'humain dans tout ça ?
+          </div>
+        </div>
+        <a href="https://smartlink.ausha.co/et-l-humain-dans-tout-ca" target="_blank" class="btn btn-primary" style="display:inline-block;margin-top:0.5rem;">Écouter tous les épisodes →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── IA MY JOB ── -->
+<section id="ia-my-job" class="section section--alt">
+  <div class="container">
+    <div class="podcast-inner">
+      <div>
+        <span class="tag">Ancien podcast · Série documentaire</span>
+        <h2>IA My Job</h2>
+        <p>Pendant trois ans, j'ai exploré l'impact de l'IA sur les métiers. J'ai interviewé des architectes, des professeurs, des entrepreneurs, des recruteurs, des juristes… Des gens dont le travail se transformait sous leurs yeux.</p>
+        <p>Ces conversations m'ont appris quelque chose d'inattendu : la vraie question n'était pas <em>"comment l'IA va changer nos métiers"</em> — elle était déjà là, en train de le faire. La question qui reste entière, et qui me semble aujourd'hui la plus urgente, c'est : <strong style="color:var(--navy);">comment l'IA va nous changer en tant qu'être humain ?</strong></p>
+        <p>C'est cette question que je continue de porter — dans mes conférences, dans mon coaching, dans "Et l'humain dans tout ça ?".</p>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="https://smartlink.ausha.co/et-l-humain-dans-tout-ca" target="_blank" class="btn btn-outline">Découvrir mon podcast actuel →</a>
+        </div>
+      </div>
+      <div class="podcast-visual" style="background:rgba(26,26,46,0.05);border-color:rgba(26,26,46,0.12);">
+        <div class="podcast-logo">
+          <div class="podcast-icon" style="background:var(--navy);">🤖</div>
+          <div class="podcast-name" style="color:var(--navy);">
+            <span style="color:var(--text-muted);">Série documentaire · 3 ans d'exploration</span>
+            IA My Job
+          </div>
+        </div>
+        <p style="font-size:0.9rem;color:var(--text-muted);font-style:italic;">Architectes, profs, entrepreneurs, recruteurs, juristes… autant de métiers explorés, autant de questions sur ce qui fait notre humanité.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── LIVRES ── -->
+<section id="livres" class="section">
+  <div class="container">
+    <span class="tag">Publications</span>
+    <h2>Trois livres.<br>Une même conviction.</h2>
+    <p style="max-width:540px;margin-bottom:1rem;">Publiés aux éditions Eyrolles, mes livres prolongent ce que je fais en coaching : donner des outils concrets, ancrés dans la réalité, pour avancer sans se perdre.</p>
+    <a href="https://www.amazon.fr/stores/Barbara-Meyer/author/B004MUBMDS/allbooks" target="_blank" class="btn btn-dark" style="margin-bottom:2rem;">📚 Voir tous mes livres sur Amazon</a>
+
+    <div class="livres-grid">
+      <div class="livre-card">
+        <div class="livre-cover">
+          <div class="livre-cover-spine"></div>
+          <div class="livre-cover-inner">
+            <div class="livre-cover-author">Eyrolles</div>
+            <div class="livre-cover-title">J'arrête d'être débordée</div>
+            <div class="livre-cover-year">2014</div>
+          </div>
+        </div>
+        <h3>J'arrête d'être débordée</h3>
+        <p>Programme en 21 jours pour concilier vie professionnelle, vie personnelle et vie familiale. Co-écrit avec Isabelle Neveux.</p>
+        <a href="https://www.eyrolles.com/Loisirs/Livre/j-arrete-d-etre-debordee-9782212557206/" target="_blank" class="btn btn-outline">Voir le livre</a>
+      </div>
+
+      <div class="livre-card">
+        <div class="livre-cover">
+          <div class="livre-cover-spine"></div>
+          <div class="livre-cover-inner">
+            <div class="livre-cover-author">Eyrolles</div>
+            <div class="livre-cover-title">Coffret 21 jours pour arrêter d'être débordée !</div>
+            <div class="livre-cover-year">2015</div>
+          </div>
+        </div>
+        <h3>Coffret 21 jours</h3>
+        <p>84 cartes + livret d'astuces pour inviter la bienveillance dans la famille et au travail. Le programme en version pratique à emporter partout.</p>
+        <a href="https://www.amazon.fr/Coffret-jours-arr%C3%AAter-d%C3%AAtre-d%C3%A9bord%C3%A9e/dp/2212561334" target="_blank" class="btn btn-outline">Voir le coffret</a>
+      </div>
+
+      <div class="livre-card">
+        <div class="livre-cover">
+          <div class="livre-cover-spine"></div>
+          <div class="livre-cover-inner">
+            <div class="livre-cover-author">Eyrolles</div>
+            <div class="livre-cover-title">J'arrête de ramollir !</div>
+            <div class="livre-cover-year">2017</div>
+          </div>
+        </div>
+        <h3>J'arrête de ramollir !</h3>
+        <p>21 matins pour prendre sa tête et son corps en main — techniques de préparation mentale et physique adaptées au quotidien des entrepreneurs et managers.</p>
+        <a href="https://www.editions-eyrolles.com/Livre/9782212561371/j-arrete-de-ramollir" target="_blank" class="btn btn-outline">Voir le livre</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NEWSLETTER / ABONNEMENT ── -->
+<section id="newsletter" class="section">
+  <div class="container">
+    <div class="newsletter-box">
+      <h2>Restez dans la boucle.</h2>
+      <p>Les épisodes du podcast, mes réflexions sur la performance et l'humain en entreprise, les ressources que je lis — directement dans votre boîte mail. Pas de spam. Que de l'essentiel.</p>
+      <form class="newsletter-form" onsubmit="return false;">
+        <input type="email" placeholder="votre@email.com" />
+        <button type="submit" class="btn btn-dark">S'abonner</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT / RDV ── -->
+<section id="contact" class="section section--alt">
+  <div class="container" style="text-align:center;max-width:640px;">
+    <span class="tag">Contact</span>
+    <h2>Parlons-en.</h2>
+    <p style="font-size:1.05rem;margin-bottom:2.5rem;">Que ce soit pour une mission CHRO fractionnelle, un accompagnement coaching, une conférence ou simplement une conversation exploratoire — je réponds à tous les messages.</p>
+    <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;">
+      <a href="mailto:barbara@barbarameyer.fr" class="btn btn-primary">✉️ M'écrire</a>
+      <a href="https://calendly.com/meyerbarbara/coffe-chat" target="_blank" class="btn btn-dark">📅 Réserver un créneau</a>
+      <a href="https://www.linkedin.com/in/barbara-meyer-hr/" target="_blank" class="btn btn-outline">LinkedIn</a>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);">Basée à Bordeaux · Disponible en présentiel (Sud-Ouest) et en remote partout en France.</p>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Barbara <span>Meyer</span></div>
+        <p class="footer-tagline">CHRO Fractionnelle · Executive Coach · Podcast Host · Auteure · Conférencière</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#parcours">Parcours</a></li>
+          <li><a href="#offres">Offres</a></li>
+          <li><a href="#conferences">Conférences</a></li>
+          <li><a href="#livres">Livres</a></li>
+          <li><a href="#podcast">Podcast</a></li>
+          <li><a href="#ia-my-job">IA My Job</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="mailto:barbara@barbarameyer.fr">barbara@barbarameyer.fr</a></li>
+          <li><a href="https://www.linkedin.com/in/barbara-meyer-hr/" target="_blank">LinkedIn</a></li>
+          <li><a href="#contact">Prendre RDV</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Barbara Meyer. Tous droits réservés.</span>
+      <div class="social-links">
+        <a href="https://www.linkedin.com/in/barbara-meyer-hr/" target="_blank" class="social-link" title="LinkedIn">in</a>
+        <a href="#podcast" class="social-link" title="Podcast">🎙</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
